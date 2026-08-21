@@ -9,4 +9,5 @@ class User < ApplicationRecord
   has_many :viewed_templates, through: :user_template_views, source: :template
   has_many :given_credibility_votes, class_name: 'UserCredibilityVote', foreign_key: 'voter_id'
   has_many :received_credibility_votes, class_name: 'UserCredibilityVote', foreign_key: 'user_id'
+  has_many :user_credibility
 end
