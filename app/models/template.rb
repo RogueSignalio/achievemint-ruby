@@ -3,4 +3,5 @@ class Template < ApplicationRecord
   belongs_to :user
   has_many :user_template_views
   has_many :user_views, through: :user_template_views, source: :user
+  has_many :user_credibility_votes
 end
