@@ -14,4 +14,5 @@ class User < ApplicationRecord
   has_many :user_news_views
   has_many :news_items, through: :user_news_views
   has_one :profile, class_name: "UserProfile"
+  has_many :settings, class_name: "UserSetting"
 end
