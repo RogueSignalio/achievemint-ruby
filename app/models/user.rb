@@ -10,4 +10,5 @@ class User < ApplicationRecord
   has_many :given_credibility_votes, class_name: 'UserCredibilityVote', foreign_key: 'voter_id'
   has_many :received_credibility_votes, class_name: 'UserCredibilityVote', foreign_key: 'user_id'
   has_many :user_credibility
+  has_many :user_facebook_requests
 end
