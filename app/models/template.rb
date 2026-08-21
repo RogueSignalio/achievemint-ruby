@@ -1,3 +1,6 @@
 class Template < ApplicationRecord
   self.table_name = 'template'
+  belongs_to :user
+  has_many :user_template_views
+  has_many :user_views, through: :user_template_views, source: :user
 end

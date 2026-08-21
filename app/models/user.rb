@@ -1,6 +1,10 @@
 class User < ApplicationRecord
   self.table_name = 'user'
+  has_many :user_auth_tokens, foreign_key: :user_id
   has_many :user_auth_tasks, foreign_key: :user_id
   has_many :user_authority_categories, dependent: :destroy
   has_many :categories, through: :user_authority_categories
+  has_many :templates, foreign_key: :user_id
+  has_many :user_template_views
+  has_many :viewed_templates, through: :user_template_views, source: :template
 end
