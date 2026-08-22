@@ -13,7 +13,9 @@ class User < ApplicationRecord
   has_many :user_facebook_requests
   has_many :user_news_views
   has_many :news_items, through: :user_news_views
-  has_one :profile, class_name: "UserProfile"
-  has_many :settings, class_name: "UserSetting"
+  has_one :profile, class_name: 'UserProfile'
+  has_many :settings, class_name: 'UserSetting'
   has_many :achievements
+  has_many :achievement_requests
+  has_many :authored_achievement_requests, class_name: 'AchievementRequest', foreign_key: 'template_author_id'
 end
