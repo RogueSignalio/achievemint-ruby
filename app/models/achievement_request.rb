@@ -7,4 +7,5 @@ class AchievementRequest < ApplicationRecord
   belongs_to :conversation
   belongs_to :message
   belongs_to :achievement
+  belongs_to :template_version
 end
