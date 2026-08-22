@@ -3,4 +3,5 @@ class Achievement < ApplicationRecord
   belongs_to :user
   belongs_to :template
   belongs_to :template_version
+  has_one :achievement_request
 end
