@@ -19,4 +19,5 @@ class User < ApplicationRecord
   has_many :achievement_requests
   has_many :authored_achievement_requests, class_name: 'AchievementRequest', foreign_key: 'template_author_id'
   has_one :auth_assignment, foreign_key: :userid
+  has_many :user_authority_category_settings
 end
