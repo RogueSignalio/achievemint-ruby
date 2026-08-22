@@ -5,4 +5,6 @@ class TemplateVersion < ApplicationRecord
   belongs_to :template
   has_many :template_version_categories
   has_many :categories, through: :template_version_categories
+  has_many :template_version_favorites
+  has_many :favorited_users, through: :template_version_favorites, source: :user
 end

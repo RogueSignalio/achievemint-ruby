@@ -21,4 +21,6 @@ class User < ApplicationRecord
   has_one :auth_assignment, foreign_key: :userid
   has_many :user_authority_category_settings
   has_many :template_copy_permissions
+  has_many :template_version_favorites
+  has_many :favorite_template_versions, through: :template_version_favorites, source: :template_version
 end
