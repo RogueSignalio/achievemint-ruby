@@ -5,4 +5,5 @@ class AchievementRequest < ApplicationRecord
   belongs_to :user
   belongs_to :author, class_name: 'User', foreign_key: 'template_author_id'
   belongs_to :conversation
+  belongs_to :message
 end
