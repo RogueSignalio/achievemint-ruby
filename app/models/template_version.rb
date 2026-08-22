@@ -3,4 +3,6 @@ class TemplateVersion < ApplicationRecord
   has_many :achievements
   has_many :achievement_requests
   belongs_to :template
+  has_many :template_version_categories
+  has_many :categories, through: :template_version_categories
 end
