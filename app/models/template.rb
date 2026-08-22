@@ -5,4 +5,5 @@ class Template < ApplicationRecord
   has_many :user_views, through: :user_template_views, source: :user
   has_many :user_credibility_votes
   has_many :achievements
+  has_many :template_copy_permissions
 end
