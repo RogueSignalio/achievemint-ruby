@@ -6,4 +6,5 @@ class Template < ApplicationRecord
   has_many :user_credibility_votes
   has_many :achievements
   has_many :template_copy_permissions
+  has_many :template_versions
 end
