@@ -10,4 +10,5 @@ class TemplateVersion < ApplicationRecord
   has_many :template_version_prerequisites
   has_many :template_version_uploads
   has_many :uploads, through: :template_version_uploads, source: :upload
+  has_many :point_values
 end
