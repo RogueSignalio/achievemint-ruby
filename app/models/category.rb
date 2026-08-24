@@ -7,4 +7,5 @@ class Category < ApplicationRecord
   has_many :user_authority_category_settings
   has_many :template_version_categories
   has_many :template_versions, through: :template_version_categories
+  has_many :category_popularities
 end
