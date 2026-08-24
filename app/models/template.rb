@@ -11,4 +11,6 @@ class Template < ApplicationRecord
   has_many :user_difficulty_votes, class_name: 'DifficultyVote'
   has_many :user_credibility_votes, class_name: 'CredibilityVote'
   has_many :comments
+  has_many :credibility_votes
+  has_many :difficulty_votes
 end
