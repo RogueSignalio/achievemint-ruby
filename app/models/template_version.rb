@@ -12,4 +12,5 @@ class TemplateVersion < ApplicationRecord
   has_many :uploads, through: :template_version_uploads, source: :upload
   has_many :point_values
   has_many :external_achievement_offers
+  has_many :award_suggestions
 end

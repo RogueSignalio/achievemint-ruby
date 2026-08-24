@@ -32,6 +32,9 @@ class User < ApplicationRecord
   has_many :credibility_votes
   has_many :contact_messages, foreign_key: 'sender_id'
   has_many :comments
+  has_many :suggested_awards, class_name: 'AwardSuggestion', foreign_key: 'suggested_user_id'
+  has_many :authored_award_suggestions, class_name: 'AwardSuggestion', foreign_key: 'author_user_id'
+  has_many :template_author_award_suggestions, class_name: 'AwardSuggestion', foreign_key: 'template_author_id'
 
   def friends
     (friends_a + friends_b).uniq
