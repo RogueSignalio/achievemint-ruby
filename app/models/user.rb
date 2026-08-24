@@ -30,6 +30,7 @@ class User < ApplicationRecord
   has_many :external_achievement_offers, foreign_key: 'author_user_id'
   has_many :difficulty_votes
   has_many :credibility_votes
+  has_many :contact_messages, foreign_key: 'sender_id'
 
   def friends
     (friends_a + friends_b).uniq
