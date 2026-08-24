@@ -8,4 +8,5 @@ class Template < ApplicationRecord
   has_many :template_copy_permissions
   has_many :template_versions
   has_many :template_version_prerequisites
+  has_many :user_difficulty_votes, class_name: 'DifficultyVote'
 end
