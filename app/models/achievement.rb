@@ -4,4 +4,5 @@ class Achievement < ApplicationRecord
   belongs_to :template
   belongs_to :template_version
   has_one :achievement_request
+  has_many :comments
 end
