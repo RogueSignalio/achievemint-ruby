@@ -27,6 +27,7 @@ class User < ApplicationRecord
   has_many :friends_a, through: :user_a_friendships, source: :user_b
   has_many :user_b_friendships, class_name: 'Friendship', foreign_key: 'user_b_id'
   has_many :friends_b, through: :user_b_friendships, source: :user_a
+  has_many :external_achievement_offers, foreign_key: 'author_user_id'
 
   def friends
     (friends_a + friends_b).uniq
