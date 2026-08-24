@@ -10,6 +10,7 @@ class User < ApplicationRecord
   has_many :given_credibility_votes, class_name: 'UserCredibilityVote', foreign_key: 'voter_id'
   has_many :received_credibility_votes, class_name: 'UserCredibilityVote', foreign_key: 'user_id'
   has_many :user_credibility
+  has_many :user_credibility_votes
   has_many :user_facebook_requests
   has_many :user_news_views
   has_many :news_items, through: :user_news_views
@@ -35,6 +36,7 @@ class User < ApplicationRecord
   has_many :suggested_awards, class_name: 'AwardSuggestion', foreign_key: 'suggested_user_id'
   has_many :authored_award_suggestions, class_name: 'AwardSuggestion', foreign_key: 'author_user_id'
   has_many :template_author_award_suggestions, class_name: 'AwardSuggestion', foreign_key: 'template_author_id'
+  has_many :templates
 
   def friends
     (friends_a + friends_b).uniq
