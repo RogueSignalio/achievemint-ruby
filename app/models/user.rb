@@ -23,4 +23,12 @@ class User < ApplicationRecord
   has_many :template_copy_permissions
   has_many :template_version_favorites
   has_many :favorite_template_versions, through: :template_version_favorites, source: :template_version
+  has_many :user_a_friendships, class_name: 'Friendship', foreign_key: 'user_a_id'
+  has_many :friends_a, through: :user_a_friendships, source: :user_b
+  has_many :user_b_friendships, class_name: 'Friendship', foreign_key: 'user_b_id'
+  has_many :friends_b, through: :user_b_friendships, source: :user_a
+
+  def friends
+    (friends_a + friends_b).uniq
+  end
 end
