@@ -1,5 +1,11 @@
 class User < ApplicationRecord
   self.table_name = 'user'
+
+  before_save :set_created
+
+  validates :email, presence: true, uniqueness: true
+  validates :name, presence: true
+
   has_many :user_auth_tokens, foreign_key: :user_id
   has_many :user_auth_tasks, foreign_key: :user_id
   has_many :user_authority_categories, dependent: :destroy
@@ -40,5 +46,11 @@ class User < ApplicationRecord
 
   def friends
     (friends_a + friends_b).uniq
+  end
+
+  private
+
+  def set_created
+    self.created ||= Time.current if new_record?
   end
 end
