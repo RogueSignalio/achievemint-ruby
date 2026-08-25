@@ -49,3 +49,5 @@ gem "faraday", "~> 2.14", :groups => [:development, :test]
 gem "rspec-expectations", "~> 3.13", :groups => [:development, :test]
 
 gem "dotenv", "~> 3.2"
+
+gem "jsonrpc-middleware", "~> 0.7.0"
