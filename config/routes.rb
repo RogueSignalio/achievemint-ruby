@@ -7,7 +7,6 @@ Rails.application.routes.draw do
 
   post '/users/create', to: 'users#create'
 
-  post "/jsonrpc", to: 'jsonrpc#handle'
 
   # Defines the root path route ("/")
   # root "posts#index"

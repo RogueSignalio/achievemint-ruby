@@ -50,4 +50,5 @@ gem "rspec-expectations", "~> 3.13", :groups => [:development, :test]
 
 gem "dotenv", "~> 3.2"
 
-gem "jsonrpc-middleware", "~> 0.7.0"
+
+gem "byebug", "~> 13.0", :group => :development
