@@ -1,5 +1,6 @@
 class UsersController < ApplicationController
   before_action :set_content_type
+  before_action :doorkeeper_authorize!
 
   def create
     @user = User.new(user_params)
