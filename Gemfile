@@ -50,5 +50,6 @@ gem "rspec-expectations", "~> 3.13", :groups => [:development, :test]
 
 gem "dotenv", "~> 3.2"
 
-
 gem "byebug", "~> 13.0", :group => :development
+
+gem "doorkeeper", "~> 5.9"
