@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 0) do
+ActiveRecord::Schema[7.2].define(version: 2026_09_02_173231) do
   create_table "achievement", id: :integer, charset: "utf8mb3", force: :cascade do |t|
     t.integer "template_id"
     t.integer "template_version_id"
@@ -219,6 +219,48 @@ ActiveRecord::Schema[7.2].define(version: 0) do
     t.datetime "created", precision: nil, null: false
     t.text "data"
     t.index ["user_id"], name: "user_id"
+  end
+
+  create_table "oauth_access_grants", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "resource_owner_id", null: false
+    t.bigint "application_id", null: false
+    t.string "token", null: false
+    t.integer "expires_in", null: false
+    t.text "redirect_uri", null: false
+    t.string "scopes", default: "", null: false
+    t.datetime "created_at", null: false
+    t.datetime "revoked_at"
+    t.index ["application_id"], name: "index_oauth_access_grants_on_application_id"
+    t.index ["resource_owner_id"], name: "index_oauth_access_grants_on_resource_owner_id"
+    t.index ["token"], name: "index_oauth_access_grants_on_token", unique: true
+  end
+
+  create_table "oauth_access_tokens", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.bigint "resource_owner_id"
+    t.bigint "application_id", null: false
+    t.string "token", null: false
+    t.string "refresh_token"
+    t.integer "expires_in"
+    t.string "scopes"
+    t.datetime "created_at", null: false
+    t.datetime "revoked_at"
+    t.string "previous_refresh_token", default: "", null: false
+    t.index ["application_id"], name: "index_oauth_access_tokens_on_application_id"
+    t.index ["refresh_token"], name: "index_oauth_access_tokens_on_refresh_token", unique: true
+    t.index ["resource_owner_id"], name: "index_oauth_access_tokens_on_resource_owner_id"
+    t.index ["token"], name: "index_oauth_access_tokens_on_token", unique: true
+  end
+
+  create_table "oauth_applications", charset: "utf8mb4", collation: "utf8mb4_0900_ai_ci", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "uid", null: false
+    t.string "secret", null: false
+    t.text "redirect_uri", null: false
+    t.string "scopes", default: "", null: false
+    t.boolean "confidential", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["uid"], name: "index_oauth_applications_on_uid", unique: true
   end
 
   create_table "point_value", id: :integer, charset: "utf8mb3", force: :cascade do |t|
@@ -493,6 +535,8 @@ ActiveRecord::Schema[7.2].define(version: 0) do
   add_foreign_key "message_upload", "message", name: "FK_message_upload_message", on_update: :cascade, on_delete: :cascade
   add_foreign_key "message_upload", "upload", name: "FK_message_upload_upload", on_update: :cascade, on_delete: :cascade
   add_foreign_key "news_item", "user", name: "FK_news_item_user", on_update: :cascade, on_delete: :cascade
+  add_foreign_key "oauth_access_grants", "oauth_applications", column: "application_id"
+  add_foreign_key "oauth_access_tokens", "oauth_applications", column: "application_id"
   add_foreign_key "point_value", "template_version", name: "FK_point_value_template_version", on_update: :cascade, on_delete: :cascade
   add_foreign_key "template", "user", name: "FK_template_user", on_update: :cascade, on_delete: :cascade
   add_foreign_key "template_copy_permission", "template", name: "FK_template_copy_permission_template", on_delete: :cascade
