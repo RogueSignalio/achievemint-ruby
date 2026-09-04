@@ -6,7 +6,7 @@ class UsersController < ApplicationController
     @user = User.new(user_params)
 
     if @user.save
-      render json: { status: 'success', user: @user }, status: :created
+      render json: { status: 'success', user: @user }, except: [:password, :session, :oauth_tokens], status: :created
     else
       render json: { status: 'error', errors: @user.errors.full_messages }, status: :unprocessable_entity
     end
