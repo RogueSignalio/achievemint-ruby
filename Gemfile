@@ -42,7 +42,7 @@ end
 
 
 
-gem "cucumber", "~> 10.2", :groups => [:development, :test]
+gem "cucumber", "~> 11.1", :groups => [:development, :test]
 
 gem "faraday", "~> 2.14", :groups => [:development, :test]
 
