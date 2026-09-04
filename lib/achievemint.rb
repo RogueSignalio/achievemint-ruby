@@ -1,4 +1,5 @@
 require "achievemint/version"
+require "achievemint/client"
 
 module Achievemint
   class Error < StandardError; end
