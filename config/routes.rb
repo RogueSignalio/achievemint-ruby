@@ -7,6 +7,8 @@ Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
 
   post '/users/create', to: 'users#create'
+  post '/categories/template_versions', to: 'categories#template_versions'
+  post '/achievements/award', to: 'achievements#award'
 
 
   # Defines the root path route ("/")
