@@ -32,7 +32,7 @@ module Achievemint
         if nil == return_data
           return response.body
         else
-          return returt_data
+          return return_data
         end
       end
     end
