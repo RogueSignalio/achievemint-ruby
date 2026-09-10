@@ -1,10 +1,15 @@
-# Achievemint
+# Achieve Mint
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/achievemint`. To experiment with that code, run `bin/console` for an interactive prompt.
-
-TODO: Delete this and the text above, and describe your gem
+This is the Achive Mint API client built in Ruby
 
 ## Installation
+
+Installing the gem from this repository:
+
+`gem build achievemint.gemspec`
+
+`gem install ./achievemint_0.1.0.gem`
+
 
 Add this line to your application's Gemfile:
 
@@ -22,7 +27,24 @@ Or install it yourself as:
 
 ## Usage
 
-TODO: Write usage instructions here
+To use this client, you have to have an Achieve Mint account and create an API App via the user dashboard.
+
+
+To set up a new Achieve Mint client:
+
+` client = Achievmint::Client.new(app_id, app_secret) `
+
+
+The current list of API methods available are:
+
+- create_user
+  - Requires a name and email attribute: `client.create_user('User Name', 'user@email.com')`
+
+- award_achievement
+  - Requires an achievement id and user email or id `client.award_achievement(15,33)` OR `client.award_achievement(15, 'user@email.com')`
+
+- get_category_template_versions
+  - Requires the category id or category name: `client.get_category_template_versions(10)` OR `client.get_category_template_versions('Art')`
 
 ## Development
 
