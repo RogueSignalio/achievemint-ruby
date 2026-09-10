@@ -44,7 +44,7 @@ module Achievemint
       }, 'user')
     end
 
-    def get_template_versions_for_category(category_id)
+    def get_category_template_versions(category_id)
       self.send_request('/categories/template_versions', {
         'id': category_id
       }, 'template_versions')
