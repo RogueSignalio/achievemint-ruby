@@ -4,87 +4,90 @@ require 'json'
 require 'time'
 
 module Achievemint
-  class Client
+  module V1
+    class Client
 
-    attr_reader :expires_at, :token_type
+      attr_reader :expires_at, :token_type
 
-    def initialize(client_id, client_secret, url, auth_path = '/oauth/token')
-      @api_url = url
-      @client_id = client_id
-      @client_secret = client_secret
-      @auth_path = auth_path
+      def initialize(client_id, client_secret, url, auth_path = '/oauth/token')
+        @api_url = url
+        @client_id = client_id
+        @client_secret = client_secret
+        @auth_path = auth_path
+        @path_version = '/api/v1'
+  
+        self.authenticate
 
-      self.authenticate
+      end
 
-    end
-
-    def send_request(path, params, response_obj)
-      self.refresh_token
-      parsed_url = URI.parse(@api_url)
-      Net::HTTP.start(parsed_url.host, parsed_url.port) do |http|
-        request = Net::HTTP::Post.new(path)
-        request['Content-Type'] = 'application/json'
-        request['Accept'] = 'application/json'
-        request['Authorization'] = "#{@token_type} #{@token}"
-        request.body = params.to_json
-        response = http.request(request)
-        return_data = JSON.parse(response.body)[response_obj]
-        if nil == return_data
-          return response.body
-        else
-          return return_data
+      def send_request(path, params, response_obj)
+        self.refresh_token
+        parsed_url = URI.parse(@api_url)
+        Net::HTTP.start(parsed_url.host, parsed_url.port) do |http|
+          request = Net::HTTP::Post.new("#{@path_version}#{path}")
+          request['Content-Type'] = 'application/json'
+          request['Accept'] = 'application/json'
+          request['Authorization'] = "#{@token_type} #{@token}"
+          request.body = params.to_json
+          response = http.request(request)
+          return_data = JSON.parse(response.body)[response_obj]
+          if nil == return_data
+            return response.body
+          else
+            return return_data
+          end
         end
       end
-    end
-
-    def create_user(name, email)
-      self.send_request('/users/create', {
-        'name': name,
-        'email': email,
-      }, 'user')
-    end
-
-    def get_category_template_versions(category_id)
-      self.send_request('/categories/template_versions', {
-        'id': category_id
-      }, 'template_versions')
-    end
-
-    def award_achievement(template_version_id, user_id)
-      self.send_request('/achievements/award', {
-        'template_version_id': template_version_id,
-        'user_id': user_id
-      }, 'achievement')
-
-    end
-
-    private
-    attr_accessor :client_id, :client_secret, :api_url, :token
-    attr_writer :expires_at, :token_type
-
-    def authenticate
-      parsed_url = URI.parse(@api_url)
-      Net::HTTP.start(parsed_url.host, parsed_url.port) do |http|
-        request = Net::HTTP::Post.new(@auth_path)
-        request['Content-Type'] = 'application/json'
-        request['Accept'] = 'application/json'
-        body = {
-          'grant_type': 'client_credentials',
-          'client_id': @client_id,
-          'client_secret': @client_secret
-        }
-        request.body = body.to_json
-        response = http.request(request)
-        response_obj = JSON.parse(response.body)
-        @token = response_obj['access_token']
-        @expires_at = response_obj['created_at'] + response_obj['expires_in']
-        @token_type = response_obj['token_type']
+  
+      def create_user(name, email)
+        self.send_request('/users/create', {
+          'name': name,
+          'email': email,
+        }, 'user')
       end
-    end
-
-    def refresh_token
-      if (nil == @expires_at || Time.now.to_i > @expires_at)
-        self.authenticate
+  
+      def get_category_template_versions(category_id)
+        self.send_request('/categories/template_versions', {
+          'id': category_id
+        }, 'template_versions')
+      end
+  
+      def award_achievement(template_version_id, user_id)
+        self.send_request('/achievements/award', {
+          'template_version_id': template_version_id,
+          'user_id': user_id
+        }, 'achievement')
+  
+      end
+  
+      private
+      attr_accessor :client_id, :client_secret, :api_url, :token
+      attr_writer :expires_at, :token_type
+  
+      def authenticate
+        parsed_url = URI.parse(@api_url)
+        Net::HTTP.start(parsed_url.host, parsed_url.port) do |http|
+          request = Net::HTTP::Post.new(@auth_path)
+          request['Content-Type'] = 'application/json'
+          request['Accept'] = 'application/json'
+          body = {
+            'grant_type': 'client_credentials',
+            'client_id': @client_id,
+            'client_secret': @client_secret
+          }
+          request.body = body.to_json
+          response = http.request(request)
+          response_obj = JSON.parse(response.body)
+          @token = response_obj['access_token']
+          @expires_at = response_obj['created_at'] + response_obj['expires_in']
+          @token_type = response_obj['token_type']
+        end
+      end
+  
+      def refresh_token
+        if (nil == @expires_at || Time.now.to_i > @expires_at)
+          self.authenticate
+        end
       end
     end
   end
