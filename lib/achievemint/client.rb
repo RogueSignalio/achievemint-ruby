@@ -32,7 +32,7 @@ module Achievemint
           response = http.request(request)
           return_data = JSON.parse(response.body)[response_obj]
           if nil == return_data
-            return response.body
+            return JSON.parse(response.body)
           else
             return return_data
           end
@@ -44,6 +44,18 @@ module Achievemint
           'name': name,
           'email': email,
         }, 'user')
+      end
+  
+      def get_user(id)
+        self.send_request('/users/fetch', {
+          'id': id,
+        }, 'user')
+      end
+  
+      def get_user_achievements(id)
+        self.send_request('/users/achievements', {
+          'id': id,
+        }, 'achievements')
       end
   
       def get_category_template_versions(category_id)
