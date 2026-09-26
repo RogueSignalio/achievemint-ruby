@@ -90,6 +90,10 @@ module Achievemint
           request.body = body.to_json
           response = http.request(request)
           response_obj = JSON.parse(response.body)
+          if response_obj['error']
+            raise AuthenticationError, "invalid client credentials"
+          end
+
           @token = response_obj['access_token']
           @expires_at = response_obj['created_at'] + response_obj['expires_in']
           @token_type = response_obj['token_type']
