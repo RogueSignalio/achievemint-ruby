@@ -89,6 +89,9 @@ module Achievemint
           }
           request.body = body.to_json
           response = http.request(request)
+          if response.code == '404'
+            raise AuthenticationError, "invalid url: #{parsed_url}"
+          end
           response_obj = JSON.parse(response.body)
           if response_obj['error']
             error_message = response_obj['error_description'] ? response_obj['error_description'] : "Authentication error occurred"
