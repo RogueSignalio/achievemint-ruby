@@ -89,8 +89,9 @@ module Achievemint
           }
           request.body = body.to_json
           response = http.request(request)
-          if response.code == '404'
-            raise AuthenticationError, "invalid url: #{parsed_url}"
+          puts response.inspect
+          if ["404", "400", "403"].include? response.code
+            raise AuthenticationError, "Invalid API URL: #{parsed_url}"
           end
           response_obj = JSON.parse(response.body)
           if response_obj['error']
