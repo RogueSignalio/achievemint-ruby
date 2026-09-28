@@ -91,7 +91,8 @@ module Achievemint
           response = http.request(request)
           response_obj = JSON.parse(response.body)
           if response_obj['error']
-            raise AuthenticationError, "invalid client credentials"
+            error_message = response_obj['error_description'] ? response_obj['error_description'] : "Authentication error occurred"
+            raise AuthenticationError, error_message
           end
 
           @token = response_obj['access_token']
