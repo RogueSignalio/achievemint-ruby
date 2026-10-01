@@ -30,6 +30,11 @@ module Achievemint
           request['Authorization'] = "#{@token_type} #{@token}"
           request.body = params.to_json
           response = http.request(request)
+          if ["204"].include? response.code
+            return []
+          elsif ["404"].include? response.code
+            raise ApiError, "Invalid API Path: #{@path_version}#{path}"
+          end
           return_data = JSON.parse(response.body)[response_obj]
           if nil == return_data
             return JSON.parse(response.body)
