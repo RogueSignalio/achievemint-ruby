@@ -9,7 +9,7 @@ module Achievemint
 
       attr_reader :expires_at, :token_type
 
-      def initialize(client_id, client_secret, url, auth_path = '/oauth/token')
+      def initialize(client_id, client_secret, url = 'https://achievemint.net:8443', auth_path = '/oauth/token')
         @api_url = url
         @client_id = client_id
         @client_secret = client_secret
@@ -23,7 +23,7 @@ module Achievemint
       def send_request(path, params, response_obj)
         self.refresh_token
         parsed_url = URI.parse(@api_url)
-        Net::HTTP.start(parsed_url.host, parsed_url.port) do |http|
+        Net::HTTP.start(parsed_url.host, parsed_url.port, use_ssl: parsed_url.scheme == 'https') do |http|
           request = Net::HTTP::Post.new("#{@path_version}#{path}")
           request['Content-Type'] = 'application/json'
           request['Accept'] = 'application/json'
@@ -83,7 +83,7 @@ module Achievemint
   
       def authenticate
         parsed_url = URI.parse(@api_url)
-        Net::HTTP.start(parsed_url.host, parsed_url.port) do |http|
+        Net::HTTP.start(parsed_url.host, parsed_url.port, use_ssl: parsed_url.scheme == 'https') do |http|
           request = Net::HTTP::Post.new(@auth_path)
           request['Content-Type'] = 'application/json'
           request['Accept'] = 'application/json'
