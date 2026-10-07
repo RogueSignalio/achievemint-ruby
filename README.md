@@ -32,9 +32,7 @@ To use this client, you have to have an Achieve Mint account and create an API A
 
 To set up a new Achieve Mint client:
 
-` client = Achievmint::V1::Client.new(app_id, app_secret, api_url) `
-
-where api_url is the achievemint API base url
+` client = Achievmint::V1::Client.new(app_id, app_secret) `
 
 The current list of API methods available are:
 
