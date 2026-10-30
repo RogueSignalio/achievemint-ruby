@@ -27,6 +27,16 @@ Or install it yourself as:
 
 ## Usage
 
+
+```
+require 'achievemint'
+
+client = Achievemint::V1::Client.new({app_id}, {app_secret})
+
+client.get_user(100)
+```
+
+
 To use this client, you have to have an Achieve Mint account and create an API App via the user dashboard.
 
 
@@ -47,8 +57,6 @@ client.get_user(100)
 To set up a new Achieve Mint client:
 
 ` client = Achievmint::V1::Client.new(app_id, app_secret) `
-
-where api_url is the achievemint API base url
 
 The current list of API methods available are:
 
