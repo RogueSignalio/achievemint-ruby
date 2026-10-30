@@ -9,7 +9,7 @@ module Achievemint
 
       attr_reader :expires_at, :token_type
 
-      def initialize(client_id, client_secret, url, auth_path = '/oauth/token')
+      def initialize(client_id, client_secret, url = 'https://achievemint.net:8443', auth_path = '/oauth/token')
         @api_url = url
         @client_id = client_id
         @client_secret = client_secret
