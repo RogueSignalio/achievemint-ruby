@@ -76,6 +76,14 @@ module Achievemint
         }, 'achievement')
   
       end
+
+      def create_collection(collection_name, parent_id = nil)
+        self.send_request('/collections/create', {
+          'name': collection_name,
+          'parent_id': parent_id
+        }, 'collection')
+      end
+  
   
       private
       attr_accessor :client_id, :client_secret, :api_url, :token
