@@ -69,6 +69,12 @@ module Achievemint
         }, 'template_versions')
       end
   
+      def get_collection_template_versions(collection_uuid)
+        self.send_request('/collections/template_versions', {
+          'uuid': collection_uuid
+        }, 'template_versions')
+      end
+  
       def award_achievement(template_version_id, user_id)
         self.send_request('/achievements/award', {
           'template_version_id': template_version_id,
